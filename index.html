@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moon Girl Ritual Space 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────────
+   ROOT & RESET
+───────────────────────────────────────────── */
+:root {
+  --cream:       #fdf8f3;
+  --cream2:      #faf3eb;
+  --blush:       #f5e6e0;
+  --blush2:      #ecddd7;
+  --rose:        #c9847a;
+  --rose-soft:   #e8b4ac;
+  --rose-dim:    #d4a09a;
+  --mauve:       #9b7b8a;
+  --mauve-soft:  #c4a8b5;
+  --sage:        #8a9e8a;
+  --gold:        #c8a96e;
+  --gold-soft:   #dfc99a;
+  --text:        #4a3d3a;
+  --text-mid:    #7a6560;
+  --text-soft:   #a89490;
+  --border:      rgba(180,140,130,0.18);
+  --border-rose: rgba(200,132,122,0.3);
+  --shadow:      0 4px 24px rgba(120,80,70,0.08);
+  --shadow-md:   0 8px 40px rgba(120,80,70,0.12);
+  --r:           18px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 400;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Soft petal background texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 800px 600px at 10% 0%, rgba(245,230,224,0.55) 0%, transparent 60%),
+    radial-gradient(ellipse 600px 800px at 95% 20%, rgba(236,221,215,0.4) 0%, transparent 55%),
+    radial-gradient(ellipse 700px 500px at 50% 100%, rgba(250,243,235,0.6) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Floating petals decoration */
+body::after {
+  content: '🌸';
+  position: fixed;
+  top: 12%;
+  right: 4%;
+  font-size: 18px;
+  opacity: 0.18;
+  animation: float1 8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes float1 {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50%     { transform: translateY(-12px) rotate(8deg); }
+}
+
+/* ─────────────────────────────────────────────
+   LAYOUT
+───────────────────────────────────────────── */
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 52px 28px 100px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─────────────────────────────────────────────
+   HEADER / HERO
+───────────────────────────────────────────── */
+.site-header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.site-badge {
+  display: inline-block;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--rose);
+  background: var(--blush);
+  border: 1px solid var(--border-rose);
+  border-radius: 999px;
+  padding: 5px 18px;
+  margin-bottom: 18px;
+}
+
+.site-moon {
+  font-size: 44px;
+  display: block;
+  margin-bottom: 10px;
+  animation: moonFloat 7s ease-in-out infinite;
+  filter: drop-shadow(0 4px 16px rgba(200,140,120,0.3));
+}
+
+@keyframes moonFloat {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-10px); }
+}
+
+.site-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(26px, 6vw, 42px);
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.site-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--text-soft);
+  letter-spacing: 0.04em;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 0;
+  opacity: 0.45;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rose-soft), transparent);
+}
+.divider-icon { font-size: 14px; }
+
+/* ─────────────────────────────────────────────
+   GREETING CARD
+───────────────────────────────────────────── */
+.greeting-card {
+  background: linear-gradient(135deg, #fff9f5 0%, var(--blush) 100%);
+  border: 1px solid var(--border-rose);
+  border-radius: var(--r);
+  padding: 30px 32px;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.greeting-card::before {
+  content: '✦';
+  position: absolute;
+  top: 16px; right: 20px;
+  font-size: 22px;
+  color: var(--gold-soft);
+  opacity: 0.6;
+}
+
+.greeting-time {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 6px;
+}
+
+.greeting-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 4vw, 28px);
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.greeting-day {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--text-mid);
+  margin-bottom: 16px;
+}
+
+.greeting-energy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid var(--border-rose);
+  border-radius: 999px;
+  padding: 7px 18px;
+  font-size: 13px;
+  color: var(--mauve);
+  font-weight: 500;
+}
+
+/* Name edit */
+.name-edit-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.name-input {
+  background: white;
+  border: 1px solid var(--border-rose);
+  border-radius: 10px;
+  padding: 7px 14px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  width: 180px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.name-input:focus { border-color: var(--rose-soft); }
+
+.name-save-btn {
+  background: var(--rose-soft);
+  border: none;
+  border-radius: 10px;
+  padding: 7px 16px;
+  color: white;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.name-save-btn:hover { background: var(--rose); }
+
+/* ─────────────────────────────────────────────
+   SECTION HEADERS
+───────────────────────────────────────────── */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  margin-top: 44px;
+}
+
+.section-number {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--blush);
+  border: 1px solid var(--border-rose);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--rose);
+  letter-spacing: 0;
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(18px, 3.5vw, 23px);
+  font-weight: 400;
+  color: var(--text);
+}
+
+.section-title-sm {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+/* ─────────────────────────────────────────────
+   RITUAL CARDS
+───────────────────────────────────────────── */
+.ritual-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ritual-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.3s, transform 0.3s, border-color 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.ritual-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--rose-soft), var(--mauve-soft));
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: 4px 0 0 4px;
+}
+
+.ritual-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: var(--border-rose);
+}
+
+.ritual-card.done {
+  background: linear-gradient(135deg, #fffaf7, var(--blush));
+  border-color: var(--border-rose);
+}
+
+.ritual-card.done::before { opacity: 1; }
+
+.ritual-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  gap: 12px;
+}
+
+.ritual-icon-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ritual-icon {
+  font-size: 26px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(180,100,90,0.2));
+}
+
+.ritual-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.ritual-card.done .ritual-name { color: var(--rose); }
+
+/* Instructions */
+.ritual-steps {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-mid);
+  margin-bottom: 16px;
+  padding-left: 14px;
+  border-left: 2px solid var(--blush2);
+}
+
+.ritual-steps p { margin-bottom: 6px; }
+.ritual-steps p:last-child { margin-bottom: 0; }
+
+/* Affirmation quote inside ritual */
+.ritual-quote {
+  background: var(--cream2);
+  border-left: 3px solid var(--rose-soft);
+  border-radius: 0 10px 10px 0;
+  padding: 12px 16px;
+  margin: 14px 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--mauve);
+  line-height: 1.6;
+}
+
+/* Checkbox */
+.ritual-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  margin-top: 6px;
+  user-select: none;
+  width: fit-content;
+}
+
+.ritual-checkbox {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--rose-soft);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.ritual-checkbox .check-mark {
+  font-size: 11px;
+  color: white;
+  transform: scale(0);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ritual-card.done .ritual-checkbox {
+  background: linear-gradient(135deg, var(--rose-soft), var(--mauve-soft));
+  border-color: transparent;
+  box-shadow: 0 2px 10px rgba(200,132,122,0.3);
+}
+
+.ritual-card.done .ritual-checkbox .check-mark {
+  transform: scale(1);
+}
+
+.ritual-check-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-soft);
+  transition: color 0.3s;
+}
+
+.ritual-card.done .ritual-check-label {
+  color: var(--rose);
+  text-decoration: line-through;
+  text-decoration-color: var(--rose-soft);
+}
+
+/* ─────────────────────────────────────────────
+   PROGRESS BAR (daily)
+───────────────────────────────────────────── */
+.daily-progress {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  margin-top: 24px;
+}
+
+.progress-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.progress-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-soft);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.progress-fraction {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  color: var(--rose);
+}
+
+.progress-track {
+  height: 8px;
+  background: var(--blush2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--rose-soft), var(--rose), var(--gold-soft));
+  transition: width 0.7s cubic-bezier(0.4,0,0.2,1);
+  position: relative;
+}
+
+.progress-fill::after {
+  content: '✦';
+  position: absolute;
+  right: -2px; top: -7px;
+  font-size: 14px;
+  color: var(--gold);
+  filter: drop-shadow(0 1px 4px rgba(200,169,110,0.6));
+  transition: opacity 0.3s;
+}
+
+.progress-message {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--text-soft);
+  margin-top: 10px;
+}
+
+/* ─────────────────────────────────────────────
+   JOURNAL
+───────────────────────────────────────────── */
+.journal-section { margin-top: 0; }
+
+.journal-prompt {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--text-soft);
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+
+.journal-area {
+  width: 100%;
+  min-height: 140px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 18px 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.8;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: var(--shadow);
+}
+
+.journal-area:focus {
+  border-color: var(--rose-soft);
+  box-shadow: 0 4px 24px rgba(200,132,122,0.12);
+}
+
+.journal-area::placeholder {
+  color: var(--text-soft);
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.journal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn-soft {
+  border: 1px solid var(--border-rose);
+  background: white;
+  border-radius: 999px;
+  padding: 8px 22px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rose);
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  transition: all 0.2s;
+}
+.btn-soft:hover {
+  background: var(--blush);
+  border-color: var(--rose);
+}
+
+.btn-primary {
+  border: none;
+  background: linear-gradient(135deg, var(--rose-soft), var(--rose));
+  border-radius: 999px;
+  padding: 8px 22px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  transition: all 0.2s;
+  box-shadow: 0 3px 12px rgba(200,132,122,0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(200,132,122,0.4);
+}
+
+.journal-saved-note {
+  font-size: 11px;
+  color: var(--sage);
+  text-align: right;
+  margin-top: 6px;
+  letter-spacing: 0.08em;
+  min-height: 16px;
+  transition: opacity 0.5s;
+}
+
+/* Journal entries history */
+.journal-entries {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.journal-entry {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.journal-entry-date {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 6px;
+}
+
+.journal-entry-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  color: var(--text-mid);
+  line-height: 1.7;
+}
+
+.journal-entry-delete {
+  position: absolute;
+  top: 12px; right: 14px;
+  background: none;
+  border: none;
+  color: var(--text-soft);
+  cursor: pointer;
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.journal-entry:hover .journal-entry-delete { opacity: 1; }
+.journal-entry-delete:hover { color: var(--rose); }
+
+/* ─────────────────────────────────────────────
+   PROGRESS HISTORY
+───────────────────────────────────────────── */
+.history-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 26px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+.history-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--text);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.history-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.history-row:last-child { margin-bottom: 0; }
+
+.history-habit-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-mid);
+  width: 150px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.history-bar-track {
+  flex: 1;
+  height: 7px;
+  background: var(--blush2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.history-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--rose-soft), var(--rose));
+  transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+}
+
+.history-count {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  color: var(--rose);
+  width: 52px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Calendar dots */
+.calendar-dots {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.cal-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text-soft);
+  background: white;
+  position: relative;
+  cursor: default;
+  transition: all 0.2s;
+}
+
+.cal-dot.partial {
+  border-color: var(--rose-soft);
+  background: var(--blush);
+  color: var(--rose);
+}
+
+.cal-dot.full {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--rose-soft), var(--rose));
+  color: white;
+  box-shadow: 0 2px 8px rgba(200,132,122,0.3);
+}
+
+/* ─────────────────────────────────────────────
+   AFFIRMATION DRAWER
+───────────────────────────────────────────── */
+.affirmation-strip {
+  background: linear-gradient(135deg, var(--blush) 0%, #fdf0f4 100%);
+  border: 1px solid var(--border-rose);
+  border-radius: var(--r);
+  padding: 24px 28px;
+  text-align: center;
+  margin-top: 44px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.affirmation-strip::before {
+  content: '✦';
+  position: absolute;
+  top: -6px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 16px;
+  color: var(--gold);
+  background: var(--cream);
+  padding: 0 8px;
+  line-height: 1;
+}
+
+.affirmation-kicker {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 14px;
+}
+
+.affirmation-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--mauve);
+  line-height: 1.5;
+  margin-bottom: 18px;
+  min-height: 34px;
+  transition: opacity 0.35s, transform 0.35s;
+}
+
+.affirmation-text.fade { opacity: 0; transform: translateY(6px); }
+
+.affirmation-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1.5px solid var(--border-rose);
+  background: white;
+  border-radius: 999px;
+  padding: 9px 24px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rose);
+  cursor: pointer;
+  letter-spacing: 0.12em;
+  transition: all 0.25s;
+}
+.affirmation-btn:hover {
+  background: var(--blush);
+  border-color: var(--rose);
+  transform: scale(1.02);
+}
+
+/* ─────────────────────────────────────────────
+   COMPLETION BURST
+───────────────────────────────────────────── */
+.burst-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.burst-emoji {
+  font-size: 72px;
+  animation: burstAnim 1.6s ease forwards;
+  opacity: 0;
+  filter: drop-shadow(0 0 24px rgba(200,132,122,0.5));
+}
+
+.burst-message {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--rose);
+  animation: burstMsg 1.6s ease forwards 0.2s;
+  opacity: 0;
+  text-shadow: 0 2px 12px rgba(200,132,122,0.3);
+}
+
+@keyframes burstAnim {
+  0%   { transform: scale(0.4); opacity: 0; }
+  35%  { transform: scale(1.5); opacity: 1; }
+  65%  { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+@keyframes burstMsg {
+  0%   { opacity: 0; transform: translateY(10px); }
+  30%  { opacity: 1; transform: translateY(0); }
+  70%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Sparkles */
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  font-size: 18px;
+  animation: sparkleFly 1.4s ease forwards;
+  opacity: 0;
+}
+
+@keyframes sparkleFly {
+  0%   { opacity: 0; transform: translate(0,0) scale(0); }
+  25%  { opacity: 1; transform: translate(var(--tx), var(--ty)) scale(1.2); }
+  100% { opacity: 0; transform: translate(calc(var(--tx)*2.5), calc(var(--ty)*2.5)) scale(0.3); }
+}
+
+/* ─────────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────────── */
+.site-footer {
+  text-align: center;
+  margin-top: 60px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.site-footer-moon { font-size: 22px; display: block; margin-bottom: 8px; opacity: 0.6; }
+
+.site-footer-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--text-soft);
+  letter-spacing: 0.04em;
+}
+
+/* ─────────────────────────────────────────────
+   REVEAL ANIMATIONS
+───────────────────────────────────────────── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.6s ease forwards;
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* stagger via inline style */
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────────── */
+@media (max-width: 520px) {
+  .page { padding: 36px 16px 80px; }
+  .history-habit-name { width: 110px; }
+  .ritual-card { padding: 18px 18px; }
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--blush2); border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══════ SITE HEADER ══════ -->
+  <header class="site-header fade-up" style="animation-delay:0.1s">
+    <span class="site-badge">Moon Girl Ritual Space</span>
+    <span class="site-moon">🌙</span>
+    <h1 class="site-title">A gentle place for healing,<br>growth &amp; glow.</h1>
+    <p class="site-sub">Your daily moon ritual guide</p>
+  </header>
+
+  <!-- ══════ GREETING ══════ -->
+  <div class="greeting-card fade-up" style="animation-delay:0.2s">
+    <div class="greeting-time" id="greetingTime">Good morning</div>
+    <div class="greeting-name" id="greetingName">Good morning, Noor 🌙</div>
+    <div class="greeting-day" id="greetingDay">Day 1 of your Moon Glow Journey</div>
+    <div class="greeting-energy" id="greetingEnergy">
+      <span>🌸</span>
+      <span id="energyText">Self-care &amp; calm confidence</span>
+    </div>
+    <div class="name-edit-row">
+      <input type="text" class="name-input" id="nameInput" placeholder="Change your name…" maxlength="30">
+      <button class="name-save-btn" id="nameSaveBtn">Save ✦</button>
+    </div>
+  </div>
+
+  <!-- ══════ DAILY PROGRESS ══════ -->
+  <div class="daily-progress fade-up" style="animation-delay:0.25s">
+    <div class="progress-label-row">
+      <span class="progress-label">Today's Rituals</span>
+      <span class="progress-fraction" id="progressFraction">0 / 7</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <p class="progress-message" id="progressMsg">Begin your rituals, moonbeam 🌿</p>
+  </div>
+
+  <div class="divider fade-up" style="animation-delay:0.3s"><span class="divider-icon">🌸</span></div>
+
+  <!-- ══════ SECTION 1: MORNING RITUAL ══════ -->
+  <div class="section-header fade-up" style="animation-delay:0.32s">
+    <div class="section-number">1</div>
+    <h2 class="section-title">Morning Ritual Guide</h2>
+  </div>
+
+  <div class="ritual-grid" id="ritualGrid"></div>
+
+  <div class="divider fade-up"><span class="divider-icon">✦</span></div>
+
+  <!-- ══════ SECTION 2: MOON AFFIRMATION ══════ -->
+  <div class="affirmation-strip fade-up">
+    <div class="affirmation-kicker">✦ Today's Moon Affirmation ✦</div>
+    <p class="affirmation-text" id="affirmText">I glow in my own time.</p>
+    <button class="affirmation-btn" id="affirmBtn">🌙 &nbsp;Channel a new affirmation</button>
+  </div>
+
+  <div class="divider"><span class="divider-icon">🌸</span></div>
+
+  <!-- ══════ SECTION 3: JOURNAL ══════ -->
+  <div class="section-header fade-up">
+    <div class="section-number">2</div>
+    <h2 class="section-title">Your Moon Journal</h2>
+  </div>
+
+  <div class="journal-section fade-up">
+    <p class="journal-prompt">Write freely… How do you feel today? What are you releasing? What are you calling in? ✦</p>
+    <textarea class="journal-area" id="journalInput" placeholder="Today I felt…&#10;Today I noticed…&#10;Tomorrow I will…"></textarea>
+    <div class="journal-actions">
+      <button class="btn-soft" id="journalClearBtn">Clear</button>
+      <button class="btn-primary" id="journalSaveBtn">🌙 &nbsp;Save entry</button>
+    </div>
+    <div class="journal-saved-note" id="journalSavedNote"></div>
+    <div class="journal-entries" id="journalEntries"></div>
+  </div>
+
+  <div class="divider"><span class="divider-icon">✦</span></div>
+
+  <!-- ══════ SECTION 4: PROGRESS HISTORY ══════ -->
+  <div class="section-header fade-up">
+    <div class="section-number">3</div>
+    <h2 class="section-title">Progress History</h2>
+  </div>
+
+  <div class="history-card fade-up">
+    <div class="history-title">🌿 &nbsp;This month, you showed up…</div>
+    <div id="historyRows"></div>
+  </div>
+
+  <div class="history-card fade-up">
+    <div class="history-title">🌙 &nbsp;Your 30-Day Journey</div>
+    <div class="calendar-dots" id="calendarDots"></div>
+  </div>
+
+  <!-- ══════ FOOTER ══════ -->
+  <footer class="site-footer">
+    <span class="site-footer-moon">🌙</span>
+    <p class="site-footer-text">Under the same moon, every night is sacred.</p>
+  </footer>
+
+</div><!-- /page -->
+
+<!-- BURST OVERLAY (injected dynamically) -->
+
+<script>
+'use strict';
+// ═══════════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════════
+const RITUALS = [
+  {
+    id: 'affirmations',
+    name: 'Mirror Affirmations',
+    icon: '🪞',
+    steps: [
+      'Find a mirror and stand or sit comfortably.',
+      'Look softly into your own eyes — not with judgement, but with warmth.',
+      'Take one slow, deep breath before you begin.'
+    ],
+    quote: '"I respect my body.\nI am becoming more confident every day.\nI glow in my own time."',
+    checkLabel: 'I did my mirror work today'
+  },
+  {
+    id: 'water',
+    name: 'Charged Water Ritual',
+    icon: '💧',
+    steps: [
+      'Fill a glass with clean water.',
+      'Hold it with both hands and close your eyes.',
+      'Feel the coolness. Set a quiet intention for your day.',
+      'Drink slowly, sip by sip.'
+    ],
+    quote: '"This water carries healing and calm.\nI drink deeply and receive."',
+    checkLabel: 'I charged and drank my water'
+  },
+  {
+    id: 'posture',
+    name: 'Posture Reset',
+    icon: '🦢',
+    steps: [
+      'Stand up and shake out your shoulders gently.',
+      'Roll your shoulders back and down. Chin level.',
+      'Imagine a golden thread pulling the crown of your head upward.',
+      'Hold for one full minute — breathe steadily.'
+    ],
+    quote: '"I stand tall in my own light.\nMy body is worthy of care."',
+    checkLabel: 'I reset my posture'
+  },
+  {
+    id: 'skincare',
+    name: 'Skincare Moment',
+    icon: '✨',
+    steps: [
+      'Wash your face with gentle, circular motions.',
+      'Pat dry with care — never rub.',
+      'Apply your moisturiser slowly, feeling each movement.',
+      'This is not a routine. This is an act of love.'
+    ],
+    quote: '"I care for my skin with patience.\nI am worthy of tenderness."',
+    checkLabel: 'I did my skincare ritual'
+  },
+  {
+    id: 'reflection',
+    name: 'Moon Reflection',
+    icon: '🌙',
+    steps: [
+      'Find a window or step outside for a moment.',
+      'Look up, or simply close your eyes and feel the night.',
+      'Speak quietly — or just in your heart.'
+    ],
+    quote: '"Today I felt…\nToday I improved…\nTomorrow I will…"',
+    checkLabel: 'I connected with the moon'
+  },
+  {
+    id: 'journal',
+    name: 'Journal Practice',
+    icon: '📓',
+    steps: [
+      'Open your journal — physical or the one below.',
+      'Write without editing. Let it be messy and honest.',
+      'Release what you\'re carrying. Receive what you need.'
+    ],
+    quote: '"My thoughts are valid.\nWriting them down makes space for more light."',
+    checkLabel: 'I journalled today'
+  },
+  {
+    id: 'sleep',
+    name: 'Sleep Early Ritual',
+    icon: '🌿',
+    steps: [
+      'Begin winding down 30 minutes before your target sleep time.',
+      'Dim your screens. Make a calming drink if you like.',
+      'Lie down and place one hand on your heart.',
+      'Tell yourself: I have done enough today.'
+    ],
+    quote: '"Rest is not laziness.\nIt is how I fill back up."',
+    checkLabel: 'I honoured my rest tonight'
+  },
+];
+
+const AFFIRMATIONS = [
+  "I glow in my own time.",
+  "I trust my growth.",
+  "My energy is calm and powerful.",
+  "I am becoming who I was always meant to be.",
+  "Rest is sacred. I honour it.",
+  "The moon does not rush. Neither do I.",
+  "I release what no longer serves my light.",
+  "I am rooted, radiant, and whole.",
+  "My softness is my strength.",
+  "I bloom slowly, and that is beautiful.",
+  "Every phase of me is worthy.",
+  "I call back my energy and pour it into myself.",
+  "I am in alignment with what I desire.",
+  "My presence is enough. My pace is enough.",
+  "I am a full moon in every season of my life.",
+  "Stillness is where I find my power.",
+  "I do not need to shrink to shine.",
+  "My healing is not linear — and that is perfect.",
+  "I attract what reflects my inner peace.",
+  "The universe is working in my favour, always.",
+];
+
+const ENERGIES = [
+  "Self-care & calm confidence",
+  "Gentle presence & deep rest",
+  "Inner clarity & soft power",
+  "Gratitude & forward movement",
+  "Release & renewal",
+  "Radiance & self-trust",
+  "Stillness & deep intuition",
+];
+
+const PROGRESS_MSGS = [
+  "Begin your rituals, moonbeam 🌿",
+  "You've started — that's everything ✦",
+  "Your glow is building 🌸",
+  "Halfway there, keep going 💧",
+  "You're shining so bright 🌙",
+  "Almost complete — you're radiant ✨",
+  "All rituals complete. You are glowing. 🌕",
+];
+
+// ═══════════════════════════════════════════════
+//  STORAGE
+// ═══════════════════════════════════════════════
+const KEY = 'moon_ritual_v2';
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    return raw ? JSON.parse(raw) : defaultData();
+  } catch { return defaultData(); }
+}
+
+function defaultData() {
+  return {
+    name: 'Noor',
+    startDate: todayStr(),
+    days: {},          // { 'YYYY-MM-DD': { affirmations: true, water: false, … } }
+    journal: [],       // [{ date, text }]
+  };
+}
+
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(data));
+}
+
+function todayStr() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+// ═══════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════
+let data = loadData();
+let lastAffirmIdx = -1;
+
+function getTodayHabits() {
+  const d = todayStr();
+  if (!data.days[d]) data.days[d] = {};
+  return data.days[d];
+}
+
+function getDayHabits(dateStr) {
+  return data.days[dateStr] || {};
+}
+
+function countCompleted(dateStr) {
+  const h = getDayHabits(dateStr);
+  return RITUALS.filter(r => h[r.id]).length;
+}
+
+function daysSinceStart() {
+  const start = new Date(data.startDate);
+  const now   = new Date();
+  const diff  = Math.floor((now - start) / 86400000);
+  return diff + 1;
+}
+
+// ═══════════════════════════════════════════════
+//  GREETING
+// ═══════════════════════════════════════════════
+function renderGreeting() {
+  const h = new Date().getHours();
+  const timeWord = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  const moonEmoji = h < 12 ? '🌸' : h < 17 ? '☀️' : '🌙';
+
+  document.getElementById('greetingName').textContent = `${timeWord}, ${data.name} ${moonEmoji}`;
+  document.getElementById('greetingDay').textContent  = `Day ${daysSinceStart()} of your Moon Glow Journey`;
+  document.getElementById('energyText').textContent   = ENERGIES[new Date().getDay() % ENERGIES.length];
+}
+
+// ═══════════════════════════════════════════════
+//  PROGRESS
+// ═══════════════════════════════════════════════
+function renderProgress() {
+  const done = countCompleted(todayStr());
+  const total = RITUALS.length;
+  const pct = Math.round((done / total) * 100);
+
+  document.getElementById('progressFraction').textContent = `${done} / ${total}`;
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  const msgIdx = done === total ? 6 : Math.min(Math.floor(done / (total / 5)), 5);
+  document.getElementById('progressMsg').textContent = PROGRESS_MSGS[Math.min(done, 6)];
+}
+
+// ═══════════════════════════════════════════════
+//  RITUAL CARDS
+// ═══════════════════════════════════════════════
+function renderRituals() {
+  const grid = document.getElementById('ritualGrid');
+  grid.innerHTML = '';
+  const today = getTodayHabits();
+
+  RITUALS.forEach((r, i) => {
+    const done = !!today[r.id];
+    const card = document.createElement('div');
+    card.className = 'ritual-card fade-up' + (done ? ' done' : '');
+    card.style.animationDelay = (0.35 + i * 0.07) + 's';
+
+    // Format quote with line breaks
+    const quoteFmt = r.quote.replace(/\n/g, '<br>');
+    // Format steps
+    const stepsHtml = r.steps.map(s => `<p>${s}</p>`).join('');
+
+    card.innerHTML = `
+      <div class="ritual-card-head">
+        <div class="ritual-icon-title">
+          <span class="ritual-icon">${r.icon}</span>
+          <span class="ritual-name">${r.name}</span>
+        </div>
+      </div>
+      <div class="ritual-steps">${stepsHtml}</div>
+      <div class="ritual-quote">${quoteFmt}</div>
+      <div class="ritual-check-row" data-id="${r.id}">
+        <div class="ritual-checkbox"><span class="check-mark">✓</span></div>
+        <span class="ritual-check-label">${r.checkLabel}</span>
+      </div>
+    `;
+
+    card.querySelector('.ritual-check-row').addEventListener('click', () => {
+      today[r.id] = !today[r.id];
+      save();
+      const wasJustCompleted = today[r.id];
+      renderRituals();
+      renderProgress();
+      renderHistory();
+      renderCalendar();
+
+      if (wasJustCompleted) {
+        triggerSparkles();
+        if (countCompleted(todayStr()) === RITUALS.length) {
+          triggerBurst();
+        }
+      }
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+// ═══════════════════════════════════════════════
+//  JOURNAL
+// ═══════════════════════════════════════════════
+function renderJournalEntries() {
+  const container = document.getElementById('journalEntries');
+  container.innerHTML = '';
+
+  if (!data.journal.length) return;
+
+  // Show most recent 10
+  [...data.journal].reverse().slice(0, 10).forEach((entry, i) => {
+    const div = document.createElement('div');
+    div.className = 'journal-entry fade-up';
+    div.style.animationDelay = (i * 0.06) + 's';
+    div.innerHTML = `
+      <div class="journal-entry-date">${formatDate(entry.date)}</div>
+      <div class="journal-entry-text">${escapeHtml(entry.text)}</div>
+      <button class="journal-entry-delete" title="Delete entry" data-idx="${data.journal.length - 1 - i}">✕</button>
+    `;
+    div.querySelector('.journal-entry-delete').addEventListener('click', (e) => {
+      const idx = parseInt(e.target.dataset.idx);
+      data.journal.splice(idx, 1);
+      save();
+      renderJournalEntries();
+    });
+    container.appendChild(div);
+  });
+}
+
+function initJournal() {
+  const textarea  = document.getElementById('journalInput');
+  const saveBtn   = document.getElementById('journalSaveBtn');
+  const clearBtn  = document.getElementById('journalClearBtn');
+  const savedNote = document.getElementById('journalSavedNote');
+
+  // Auto-save draft
+  const DRAFT_KEY = 'moon_journal_draft';
+  textarea.value = localStorage.getItem(DRAFT_KEY) || '';
+  textarea.addEventListener('input', () => {
+    localStorage.setItem(DRAFT_KEY, textarea.value);
+  });
+
+  saveBtn.addEventListener('click', () => {
+    const text = textarea.value.trim();
+    if (!text) return;
+    data.journal.push({ date: new Date().toISOString(), text });
+    save();
+    localStorage.removeItem(DRAFT_KEY);
+    textarea.value = '';
+    savedNote.textContent = '✦ Saved to your moon journal';
+    setTimeout(() => savedNote.textContent = '', 3000);
+    renderJournalEntries();
+  });
+
+  clearBtn.addEventListener('click', () => {
+    textarea.value = '';
+    localStorage.removeItem(DRAFT_KEY);
+  });
+}
+
+// ═══════════════════════════════════════════════
+//  HISTORY
+// ═══════════════════════════════════════════════
+function getHabitCountsThisMonth() {
+  // Count how many days each habit was done this month
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const counts = {};
+  RITUALS.forEach(r => counts[r.id] = 0);
+
+  Object.entries(data.days).forEach(([dateStr, habits]) => {
+    const d = new Date(dateStr);
+    if (d.getFullYear() === year && d.getMonth() === month) {
+      RITUALS.forEach(r => { if (habits[r.id]) counts[r.id]++; });
+    }
+  });
+  return counts;
+}
+
+function renderHistory() {
+  const container = document.getElementById('historyRows');
+  container.innerHTML = '';
+  const counts = getHabitCountsThisMonth();
+  const daysInMonth = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate();
+  const daysPassed  = new Date().getDate();
+  const maxDays     = Math.min(daysPassed, 30);
+
+  RITUALS.forEach(r => {
+    const n = counts[r.id];
+    const pct = maxDays > 0 ? (n / maxDays) * 100 : 0;
+    const row = document.createElement('div');
+    row.className = 'history-row';
+    row.innerHTML = `
+      <div class="history-habit-name">${r.icon} ${r.name}</div>
+      <div class="history-bar-track">
+        <div class="history-bar-fill" style="width:${pct}%"></div>
+      </div>
+      <div class="history-count">${n} day${n !== 1 ? 's' : ''}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderCalendar() {
+  const container = document.getElementById('calendarDots');
+  container.innerHTML = '';
+  for (let d = 1; d <= 30; d++) {
+    const dateStr = getNthDay(data.startDate, d - 1);
+    const done    = countCompleted(dateStr);
+    const dot     = document.createElement('div');
+    const cls     = done === 0 ? '' : done === RITUALS.length ? 'full' : 'partial';
+    dot.className = 'cal-dot ' + cls;
+    dot.textContent = d;
+    dot.title = `Day ${d} — ${done}/${RITUALS.length} rituals`;
+    container.appendChild(dot);
+  }
+}
+
+function getNthDay(startStr, n) {
+  const d = new Date(startStr);
+  d.setDate(d.getDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+// ═══════════════════════════════════════════════
+//  AFFIRMATIONS
+// ═══════════════════════════════════════════════
+function initAffirmations() {
+  const textEl = document.getElementById('affirmText');
+  const btn    = document.getElementById('affirmBtn');
+
+  function newAffirm() {
+    let idx;
+    do { idx = Math.floor(Math.random() * AFFIRMATIONS.length); }
+    while (idx === lastAffirmIdx);
+    lastAffirmIdx = idx;
+    return AFFIRMATIONS[idx];
+  }
+
+  textEl.textContent = newAffirm();
+
+  btn.addEventListener('click', () => {
+    textEl.classList.add('fade');
+    setTimeout(() => {
+      textEl.textContent = newAffirm();
+      textEl.classList.remove('fade');
+    }, 350);
+  });
+}
+
+// ═══════════════════════════════════════════════
+//  NAME EDITOR
+// ═══════════════════════════════════════════════
+function initNameEditor() {
+  const input = document.getElementById('nameInput');
+  const btn   = document.getElementById('nameSaveBtn');
+  input.value = data.name;
+  btn.addEventListener('click', () => {
+    const n = input.value.trim();
+    if (!n) return;
+    data.name = n;
+    save();
+    renderGreeting();
+    input.value = '';
+    input.placeholder = `Saved! Hello, ${n} 🌸`;
+    setTimeout(() => input.placeholder = 'Change your name…', 2500);
+  });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') btn.click(); });
+}
+
+// ═══════════════════════════════════════════════
+//  CELEBRATION FX
+// ═══════════════════════════════════════════════
+function triggerSparkles() {
+  const emojis = ['✦','🌸','✨','🌙','💫'];
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+
+  for (let i = 0; i < 8; i++) {
+    const el = document.createElement('div');
+    el.className = 'sparkle';
+    const angle = (i / 8) * 360;
+    const dist  = 80 + Math.random() * 100;
+    const tx    = Math.cos(angle * Math.PI / 180) * dist;
+    const ty    = Math.sin(angle * Math.PI / 180) * dist;
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.cssText = `
+      left: ${cx}px; top: ${cy}px;
+      --tx: ${tx}px; --ty: ${ty}px;
+      animation-delay: ${Math.random() * 0.2}s;
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1600);
+  }
+}
+
+function triggerBurst() {
+  const overlay = document.createElement('div');
+  overlay.className = 'burst-overlay';
+  overlay.innerHTML = `
+    <div class="burst-emoji">🌕</div>
+    <div class="burst-message">All rituals complete — you're glowing, ${data.name} ✦</div>
+  `;
+  document.body.appendChild(overlay);
+  setTimeout(() => overlay.remove(), 2000);
+}
+
+// ═══════════════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════════════
+function formatDate(isoStr) {
+  const d = new Date(isoStr);
+  return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+// ═══════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════
+function init() {
+  renderGreeting();
+  renderProgress();
+  renderRituals();
+  renderHistory();
+  renderCalendar();
+  renderJournalEntries();
+  initJournal();
+  initAffirmations();
+  initNameEditor();
+}
+
+init();
+</script>
+</body>
+</html>
